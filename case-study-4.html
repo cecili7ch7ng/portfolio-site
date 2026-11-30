@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making Online Food Ordering Work for the People It Was Built For — Cecilia Chang</title>
+<meta name="description" content="A service design case study for Rainier Valley Food Bank’s online grocery ordering program, by Cecilia Chang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#232A35;--paper:#F8F4F4;--ink:#232A35;--muted:#5B6472;--mauve:#B68AA8;--orchid-light:#D9B9CB;--line:rgba(35,42,53,0.12);--hero-sub:#b9bcc4;--hero-line:#3a4150;--panel:#EFE7E8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.1rem/1.75 Lora,Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+a{color:var(--navy)}
+a:focus-visible{outline:3px solid var(--mauve);outline-offset:3px}
+p{margin:0 0 1.1rem;max-width:62ch}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header{position:absolute;top:0;left:0;right:0;z-index:10;padding:30px 0}
+.nav-row{display:flex;justify-content:space-between;align-items:center}
+.wordmark{display:inline-flex;align-items:center;gap:8px;font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:500;text-decoration:none;color:var(--paper);letter-spacing:.01em}
+.star-mark{width:20px;height:20px;flex-shrink:0;color:var(--paper);opacity:.85}
+nav ul{list-style:none;display:flex;gap:34px;margin:0;padding:0}
+nav a{text-decoration:none;color:var(--paper);font-size:15px;font-weight:500;opacity:.88;transition:opacity .2s ease}
+nav a:hover{opacity:1}
+nav a.current{opacity:1;border-bottom:1px solid var(--orchid-light);padding-bottom:3px}
+.hero{background:var(--navy);color:#f3f1ee;padding:8rem 0 3.5rem}
+.hero h1{font-size:clamp(2.4rem,5.5vw,4rem);line-height:1.07;letter-spacing:-.01em;max-width:18ch}
+.hero .sub{color:var(--hero-sub);font-size:1.25rem;max-width:46ch;margin:1.6rem 0 3rem}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.8rem;border-top:1px solid var(--hero-line);padding-top:2rem}
+.meta .eyebrow{color:#8a8f9c;margin-bottom:.4rem}
+.meta p{font-size:1.02rem;line-height:1.5;margin:0}
+.note{color:#8a8f9c;font-size:.95rem;margin:2rem 0 0;max-width:none}
+section{padding:4.5rem 0 1rem}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:1.1rem;margin-bottom:2.4rem}
+.head h2{font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.1}
+.head .tag{color:var(--muted);font-size:1rem}
+.head .tag::before{content:"\2736\00a0\00a0";color:var(--mauve)}
+h3{font-size:1.3rem;margin:2.4rem 0 .8rem}
+blockquote{margin:2rem 0;padding:.2rem 0 .2rem 1.5rem;border-left:3px solid var(--mauve);font-style:italic;font-size:1.2rem;line-height:1.65;max-width:64ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.5rem;margin:2rem 0}
+.stat{border-top:2px solid var(--navy);padding-top:.8rem}
+.stat b{display:block;font:500 2.4rem/1.1 Fraunces,Georgia,serif}
+.stat span{font-size:.98rem;line-height:1.5;color:var(--muted);display:block;margin-top:.3rem}
+.steps{list-style:none;counter-reset:s;padding:0;margin:1.5rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.steps li{counter-increment:s;border:1px solid var(--line);border-radius:6px;padding:1rem 1.2rem;font-size:1rem;line-height:1.5;background:#fff}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;color:var(--mauve);font:500 .9rem Fraunces,serif;margin-bottom:.2rem}
+.steps b{font-weight:500}
+.trace{display:grid;grid-template-columns:repeat(3,1fr);margin:1.4rem 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:1rem;line-height:1.55}
+.trace>div{padding:1.2rem 1.4rem}
+.trace>div+div{border-left:1px solid var(--line)}
+.trace>div:nth-child(2){background:var(--panel)}
+.trace>div:nth-child(3){background:var(--navy);color:#f3f1ee;border-left-color:var(--navy)}
+.trace .eyebrow{display:block;margin-bottom:.5rem}
+.trace>div:nth-child(3) .eyebrow{color:var(--orchid-light)}
+.trace p{margin:0}
+.trace strong{font-weight:600}
+ul{max-width:64ch}
+@media (max-width:760px){.trace{grid-template-columns:1fr}.trace>div+div{border-left:0;border-top:1px solid var(--line)}header{padding:24px 0}nav ul{gap:20px}.wrap{padding:0 22px}}
+.fig{margin:2rem 0}
+.fig img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:#fff}
+figcaption{font-size:.95rem;line-height:1.55;color:var(--muted);margin-top:.7rem;max-width:66ch}
+.todo{border-left:3px solid #e0b84c;background:#fbf4dc;padding:.9rem 1.2rem;font-size:.95rem;line-height:1.55;margin:1.8rem 0;max-width:62ch}
+.take{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem}
+.take h3{margin-top:0;font-size:1.15rem}
+.take p{font-size:1rem}
+footer{margin-top:4.5rem;border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
+footer p{max-width:none;margin-bottom:.4rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav-row">
+  <a class="wordmark" href="index.html"><svg class="star-mark" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><polygon points="50,3 55.19,39.22 86.75,20.7 63.43,46.93 95.82,60.46 59.76,57.78 70.39,92.35 50,63 29.61,92.35 40.45,57.62 4.18,60.46 36.69,46.96 13.25,20.7 44.53,38.64"/></svg>Cecilia Chang</a>
+  <nav><ul>
+    <li><a class="current" href="index.html#work">Work</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="mailto:cecilc7@uw.edu">Contact</a></li>
+  </ul></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Making Online Food Ordering Work for the People It Was Built For</h1>
+  <p class="sub">A service design project improving the digital and operational experience of a community food access program.</p>
+  <div class="meta">
+    <div><div class="eyebrow">Role</div><p>Co-researcher and co-design facilitator (team of six)</p></div>
+    <div><div class="eyebrow">Client</div><p>Rainier Valley Food Bank, Seattle</p></div>
+    <div><div class="eyebrow">Methods</div><p>Stakeholder interviews, contextual inquiry, service blueprinting, journey mapping, co-design</p></div>
+    <div><div class="eyebrow">Deliverables</div><p>Service blueprints, journey maps, low-fidelity prototypes, prioritization matrix, platform evaluation rubric</p></div>
+  </div>
+  <p class="note">HCDE 519, University of Washington · Autumn 2026</p>
+</div></div>
+
+<main class="wrap">
+
+<section id="problem">
+  <div class="head"><h2>The problem</h2><span class="tag">01 — Origin</span></div>
+  <p>Tri River Market is Rainier Valley Food Bank’s online grocery program, designed for South Seattle residents who may avoid traditional food banks because of stigma or limited access to culturally relevant foods. Clients can choose their groceries online and have them delivered to their homes.</p>
+  <p>Despite its potential, the program was reaching only a fraction of its intended audience. RVFB wanted to understand what was holding it back and how to grow the program without overwhelming staff.</p>
+  <div class="stats">
+    <div class="stat"><b>~20</b><span>weekly orders from 65 registered households, against a goal of 100+ deliveries</span></div>
+    <div class="stat"><b>300+</b><span>people on the home delivery waitlist</span></div>
+    <div class="stat"><b>~$1,000</b><span>monthly ordering software costs</span></div>
+    <div class="stat"><b>Jan 2027</b><span>when grant-funded DoorDash delivery ends</span></div>
+  </div>
+  <blockquote>Were the barriers in the ordering platform itself, or in the larger service around it?</blockquote>
+  <p>Replacing the software wouldn’t solve much if the real challenges were happening during onboarding, communication, client intake, and order fulfillment.</p>
+</section>
+
+<section id="research">
+  <div class="head"><h2>Research</h2><span class="tag">02 — Discovery</span></div>
+  <p>We started by understanding the broader food bank before looking at the ordering platform. Our research moved from stakeholder conversations and firsthand exploration to mapping the service and identifying opportunities for improvement.</p>
+  <ol class="steps">
+    <li><b>Stakeholder interview and site visit</b> to understand RVFB’s programs and how Tri River Market fits into its operations.</li>
+    <li><b>Platform walkthrough</b> using a test account to explore the client ordering experience.</li>
+    <li><b>Program manager interview</b> to understand the weekly workflow, from inventory uploads to delivery.</li>
+    <li><b>Service blueprinting and journey mapping</b> to visualize client experiences alongside the processes and systems supporting them.</li>
+    <li><b>Co-design workshop</b> with RVFB staff to explore potential improvements.</li>
+    <li><b>Platform evaluation</b> to compare alternatives and understand how other food banks approach online ordering.</li>
+    <li><b>Prioritization</b> to organize opportunities by impact, feasibility, and timeframe.</li>
+  </ol>
+  <h3>My contributions</h3>
+  <p>As part of a six-person research team, I contributed to research planning, synthesis, and design development. I also led two key activities:</p>
+  <ul>
+    <li><strong>Program manager interview:</strong> Walked through her week, from Friday inventory uploads to Tuesday deliveries, to identify operational bottlenecks and dependencies that informed our service blueprint.</li>
+    <li><strong>Co-design workshop:</strong> Planned and facilitated a one-hour session with RVFB’s client lead and program manager, guiding participants through problem identification, ideation, and concept refinement.</li>
+  </ul>
+</section>
+
+<section id="insight">
+  <div class="head"><h2>Insights</h2><span class="tag">03 — Reframing the problem</span></div>
+  <p>The platform had its limitations, but our research revealed that many of the biggest barriers existed in the processes surrounding it. Mapping the service end to end helped us see how these issues compounded one another.</p>
+  <ul>
+    <li><strong>Manual work limits growth.</strong> Waitlists live in Excel, intake happens by phone, inventory is entered item by item, and orders are exported to DoorDash manually.</li>
+    <li><strong>Client information is scattered.</strong> Excel, Salesforce, Microsoft Forms, the ordering platform, and DoorDash each hold different pieces of client information.</li>
+    <li><strong>Program pathways aren’t always clear.</strong> Home delivery and online ordering serve different needs, but matching clients to the right program currently requires individual staff judgment.</li>
+    <li><strong>Onboarding takes too much support.</strong> Unclear eligibility language can discourage applications, while first-time users often need individual phone assistance.</li>
+  </ul>
+  <div class="fig"><img src="rvfb-service-blueprint.png" alt="Service blueprint spanning discovery, application, onboarding, ordering, fulfillment, delivery, and re-ordering, showing client actions, staff interactions, and supporting systems" loading="lazy"><figcaption>Current-state service blueprint: connecting the client journey with the behind-the-scenes work required to support it.</figcaption></div>
+  <div class="fig"><img src="rvfb-journey-map.png" alt="Journey map showing stages from discovery through delivery, with user actions, goals, feelings, pain points, and opportunities" loading="lazy"><figcaption>Journey map identifying friction points and opportunities across the client experience.</figcaption></div>
+  <blockquote>The opportunity wasn’t simply to make online ordering easier. It was to create a more connected service that works better for both clients and the staff supporting them.</blockquote>
+  <p><strong>What we didn’t assume:</strong> Mobile accessibility and language support appeared to be potential barriers, but our evidence was limited. In particular, language challenges came up more around delivery coordination than client ordering. We flagged these areas for further research rather than treating them as established problems.</p>
+</section>
+
+<section id="codesign">
+  <div class="head"><h2>Co-design</h2><span class="tag">04 — Collaboration</span></div>
+  <p>RVFB wasn’t sure whether the ordering platform or the program itself needed to change. Rather than jumping to solutions, we brought staff into the process to reimagine the service without being limited by existing tools or workflows.</p>
+  <p>I facilitated a one-hour workshop with two mixed groups of RVFB staff and team members. One group explored the experience from the client’s perspective, while the other focused on internal operations.</p>
+  <ol class="steps">
+    <li><b>Map the pain points:</b> Identify friction across discovery, application, and onboarding.</li>
+    <li><b>Think without constraints:</b> Use a “magic wand” exercise to generate ideas without worrying about technical limitations.</li>
+    <li><b>Refine ideas:</b> Group related concepts and sketch potential features or workflows.</li>
+    <li><b>Share and discuss:</b> Present concepts and explain the thinking behind each design decision.</li>
+  </ol>
+  <div class="fig"><img src="rvfb-codesign-workshop.jpg" alt="Workshop participants gathered around a whiteboard presenting a proposed flow for application review, onboarding, ordering, and delivery" loading="lazy"><figcaption>Workshop share-out: a group walks through its proposed service flow.</figcaption></div>
+  <p>Both groups arrived at similar ideas:</p>
+  <ul>
+    <li>Automated client matching, with staff review before enrollment.</li>
+    <li>Guided onboarding with FAQ or chatbot support.</li>
+    <li>Unified client profiles across programs.</li>
+    <li>Dietary preferences and allergy filters for grocery selection.</li>
+    <li>Automated inventory management and delivery coordination.</li>
+  </ul>
+  <p>An important consideration came from RVFB staff themselves: <strong>automation should reduce administrative work, not replace meaningful human support.</strong></p>
+  <p>The workshop also helped clarify RVFB’s immediate priority: improving discovery and application, where potential clients first encounter the service.</p>
+</section>
+
+<section id="direction">
+  <div class="head"><h2>Design directions</h2><span class="tag">05 — From findings to recommendations</span></div>
+  <p>We translated our research and workshop findings into five priorities, focusing first on improving access and reducing the operational work that limits growth.</p>
+  <h3>Connecting research to design decisions</h3>
+  <div class="trace">
+    <div><span class="eyebrow">Finding 01</span><p><strong>Intake creates unnecessary friction.</strong> Eligibility language can discourage applications, and matching clients to programs requires individual staff review.</p></div>
+    <div><span class="eyebrow">Design direction</span><p>Make the first steps clearer and simplify program matching.</p></div>
+    <div><span class="eyebrow">Recommendation</span><p>Rewrite eligibility language, collect dietary needs upfront, and introduce a short questionnaire to help direct clients to the appropriate program.</p></div>
+  </div>
+  <div class="trace">
+    <div><span class="eyebrow">Finding 02</span><p><strong>Manual operations limit capacity.</strong> Inventory uploads, waitlist management, and order processing create repetitive work for a program manager supporting approximately 30–40 active clients.</p></div>
+    <div><span class="eyebrow">Design direction</span><p>Automate repetitive tasks while keeping staff involved in decisions that require judgment.</p></div>
+    <div><span class="eyebrow">Recommendation</span><p>Streamline inventory uploads and order processing, reducing the need for manual household pick lists.</p></div>
+  </div>
+  <div class="trace">
+    <div><span class="eyebrow">Finding 03</span><p><strong>The next platform needs to fit the larger system.</strong> Mobile and multilingual barriers still need validation, while the current platform’s integration limitations remain an operational concern.</p></div>
+    <div><span class="eyebrow">Design direction</span><p>Evaluate alternatives against actual service needs rather than assuming a new platform will solve existing problems.</p></div>
+    <div><span class="eyebrow">Recommendation</span><p>Develop a platform evaluation rubric covering mobile usability, multilingual support, system integration, and scalability.</p></div>
+  </div>
+  <h3>Additional priorities</h3>
+  <ul>
+    <li><strong>Improve client communication:</strong> Provide timely waitlist updates and reorder reminders to help clients stay engaged.</li>
+    <li><strong>Strengthen delivery infrastructure:</strong> Explore alternatives to grant-funded DoorDash delivery and improve communication between clients, staff, and drivers.</li>
+  </ul>
+  <div class="fig"><img src="rvfb-prioritization-matrix.png" alt="Impact and effort matrix showing proposed improvements, including automated sorting, redesigned intake, client reminders, and a standalone ordering app" loading="lazy"><figcaption>Prioritization matrix comparing proposed improvements by impact and effort.</figcaption></div>
+</section>
+
+<section id="outcomes">
+  <div class="head"><h2>Outcomes and next steps</h2><span class="tag">06 — Outcome</span></div>
+  <p>We developed a research synthesis, service blueprints, journey maps, low-fidelity prototypes, and prioritization tools to help RVFB evaluate opportunities for improving Tri River Market.</p>
+  <p>Next steps include:</p>
+  <ul>
+    <li>Survey online ordering and home delivery clients to validate our findings.</li>
+    <li>Evaluate alternative platforms using the proposed rubric.</li>
+    <li>Test improvements to discovery, intake, and onboarding.</li>
+    <li>Further investigate mobile accessibility, multilingual support, and delivery alternatives.</li>
+  </ul>
+</section>
+
+<section id="reflection">
+  <div class="head"><h2>Reflection</h2><span class="tag">07 — Takeaways</span></div>
+  <div class="take">
+    <div><h3>Look beyond the interface</h3><p>Food distribution can’t pause while processes are redesigned. Staff rely on workarounds to keep things running, even when those workarounds create more friction over time. I learned how important it is to understand the people, processes, and systems behind an interface before proposing changes to it.</p></div>
+    <div><h3>Facilitate, don’t just observe</h3><p>Leading the interview and co-design workshop helped me become more comfortable guiding conversations, drawing out competing perspectives, and turning them into actionable design directions.</p></div>
+    <div><h3>Make room for the work</h3><p>Next time, I’d prepare workshop materials in advance so we could spend less time on logistics and more time developing ideas together.</p></div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">
+  <p>Project for Rainier Valley Food Bank through HCDE 519, University of Washington.</p>
+</div></footer>
+</body>
+</html>
