@@ -36,7 +36,7 @@ nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
 .btn-linkedin{margin-top:30px;display:inline-flex;align-items:center;gap:9px;background:var(--orchid);color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:600;padding:11px 20px;border-radius:24px;transition:background .2s}
 .btn-linkedin:hover{background:var(--orchid-light)}
 .scroll-cue{margin-top:44px;font-size:14px;color:rgba(248,244,244,.72);display:flex;align-items:center;gap:10px}
-.photo{width:min(100%,360px);aspect-ratio:3/4;margin-left:auto;border-radius:4px;background:#3a4150 url('photo-ceci.jpg') center 25%/cover no-repeat;box-shadow:0 24px 50px -16px rgba(0,0,0,.45)}
+.photo{width:min(100%,360px);aspect-ratio:3/4;margin-left:auto;border-radius:4px;background:#3a4150 url('photo-ceci-crop.jpg') center 30%/cover no-repeat;box-shadow:0 24px 50px -16px rgba(0,0,0,.45)}
 .hero-motif{position:absolute;pointer-events:none;z-index:1}
 
 .strip{background:var(--paper-dim);border-bottom:1px solid var(--line);padding:34px 0}
@@ -53,7 +53,9 @@ section{padding:100px 0}
 .card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
 .card:hover,.card:focus-within{border-color:var(--ink);box-shadow:0 10px 30px -18px rgba(35,42,53,.5)}
 .tile{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
-.tile svg{height:88%;width:auto;aspect-ratio:1}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile img.top{object-position:top left}
+.tile img.fit{object-fit:contain;padding:16px}
 .t-sage{background:var(--sage);color:var(--paper)}
 .t-wine{background:var(--wine);color:var(--orchid-light)}
 .t-blue{background:var(--blue);color:var(--ink)}
@@ -138,7 +140,7 @@ footer{padding:70px 0 50px;position:relative;overflow:hidden}
   <div class="grid">
 
     <article class="card">
-      <div class="tile t-sage"><svg aria-hidden="true"><use href="#c1"/></svg></div>
+      <div class="tile t-sage"><img class="fit" src="poster-adhd.jpg" alt="Conference poster for the ADHD accessibility study" loading="lazy"></div>
       <div class="card-body">
         <div class="tag">Qualitative research · Systems-level accessibility</div>
         <h3>ADHD Accessibility in Higher Education</h3>
@@ -148,7 +150,7 @@ footer{padding:70px 0 50px;position:relative;overflow:hidden}
     </article>
 
     <article class="card">
-      <div class="tile t-wine"><svg aria-hidden="true"><use href="#c2"/></svg></div>
+      <div class="tile t-wine"><img src="product-glasses.jpg" alt="Healthcare device product photo" loading="lazy"></div>
       <div class="card-body">
         <span class="status">Case study in progress</span>
         <div class="tag">Regulatory strategy · Content design</div>
@@ -159,7 +161,7 @@ footer{padding:70px 0 50px;position:relative;overflow:hidden}
     </article>
 
     <article class="card">
-      <div class="tile t-blue"><svg aria-hidden="true"><use href="#c3"/></svg></div>
+      <div class="tile t-blue"><img src="movement-screens-guided.png" alt="Prototype screens for guided movement" loading="lazy"></div>
       <div class="card-body">
         <span class="status">Case study in progress</span>
         <div class="tag">Mobility · Health &amp; accessibility</div>
@@ -170,7 +172,7 @@ footer{padding:70px 0 50px;position:relative;overflow:hidden}
     </article>
 
     <article class="card">
-      <div class="tile t-orchid"><svg aria-hidden="true"><use href="#c4"/></svg></div>
+      <div class="tile t-orchid"><img class="top" src="rvfb-service-blueprint.png" alt="Service blueprint for the online grocery ordering program" loading="lazy"></div>
       <div class="card-body">
         <span class="status">Case study in progress</span>
         <div class="tag">Service design · Co-design</div>
@@ -184,7 +186,7 @@ footer{padding:70px 0 50px;position:relative;overflow:hidden}
 </div></section>
 
 <section class="about-teaser"><div class="wrap about-row">
-  <div><h2>From direct care to systems-level research.</h2><p>Behavioral therapist turned UX researcher. Here’s the long version.</p></div>
+  <div><h2>A little about me.</h2><p>Curious about people, community, and access, and about making everyday experiences a little better.</p></div>
   <a class="alink" href="about.html">Read my story</a>
 </div></section>
 
