@@ -8,30 +8,30 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#232a35;--paper:#f6f5f3;--ink:#232a35;--muted:#6b7080;--mauve:#a77f9c;--line:#dcd9d5;--hero-sub:#b9bcc4;--hero-line:#3a4150;--panel:#ece9e5}
+:root{--blue:#6090BA;--sage:#526760;--wine:#5B0818;--navy:#232a35;--paper:#F8F4F4;--ink:#232a35;--muted:#5B6472;--mauve:#B68AA8;--line:rgba(35,42,53,0.12);--hero-sub:#b9bcc4;--hero-line:#3a4150;--panel:#EFE7E8;--orchid-light:#D9B9CB}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.1rem/1.75 Lora,Georgia,serif}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;margin:0}
-.wrap{max-width:1080px;margin:0 auto;padding:0 2rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
 a{color:var(--navy)}
 a:focus-visible{outline:3px solid var(--mauve);outline-offset:3px}
 p{margin:0 0 1.1rem;max-width:62ch}
 .eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
-.hero{background:var(--navy);color:#f3f1ee;padding:5.5rem 0 3.5rem}
+.hero{background:var(--navy);color:#f3f1ee;padding:8rem 0 3.5rem}
 .hero h1{font-size:clamp(2.6rem,6.5vw,4.6rem);line-height:1.05;letter-spacing:-.01em;max-width:14ch}
 .hero .sub{color:var(--hero-sub);font-size:1.25rem;max-width:46ch;margin:1.6rem 0 3rem}
 .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.8rem;border-top:1px solid var(--hero-line);padding-top:2rem}
-.meta .eyebrow{color:#8a8f9c;margin-bottom:.4rem}
+.meta .eyebrow{color:#a3a8b4;margin-bottom:.4rem}
 .meta p{font-size:1.02rem;line-height:1.5;margin:0}
-.note{color:#8a8f9c;font-size:.95rem;margin:2rem 0 0;max-width:none}
+.note{color:#a3a8b4;font-size:.95rem;margin:2rem 0 0;max-width:none}
 
 section{padding:4.5rem 0 1rem}
 .head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:1.1rem;margin-bottom:2.4rem}
 .head h2{font-size:clamp(1.9rem,4vw,2.6rem)}
 .head .tag{color:var(--muted);font-size:1rem}
-.head .tag::before{content:"\2736\00a0\00a0";color:var(--mauve)}
+.head .tag::before{content:"\2736\00a0\00a0";color:var(--wine)}
 blockquote{margin:2rem 0;padding:.2rem 0 .2rem 1.5rem;border-left:3px solid var(--mauve);font-style:italic;font-size:1.2rem;line-height:1.65;max-width:64ch}
 blockquote cite{display:block;margin-top:.7rem;font-style:normal;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 h3{font-size:1.3rem;margin:2.4rem 0 .8rem}
@@ -45,9 +45,9 @@ td{padding:1rem 1rem 1rem 0;vertical-align:top;border-bottom:1px solid var(--lin
 .trace>div{padding:1.2rem 1.4rem}
 .trace>div+div{border-left:1px solid var(--line)}
 .trace>div:nth-child(2){background:var(--panel)}
-.trace>div:nth-child(3){background:var(--navy);color:#f3f1ee;border-left-color:var(--navy)}
+.trace>div:nth-child(3){background:var(--sage);color:#F8F4F4;border-left-color:var(--sage)}
 .trace .eyebrow{display:block;margin-bottom:.5rem}
-.trace>div:nth-child(3) .eyebrow{color:#c9a9bf}
+.trace>div:nth-child(3) .eyebrow{color:#F8F4F4;opacity:.85}
 .trace p{margin:0}
 @media (max-width:760px){.trace{grid-template-columns:1fr}.trace>div+div{border-left:0;border-top:1px solid var(--line)}}
 
@@ -61,11 +61,32 @@ figcaption{font-size:.95rem;line-height:1.55;color:var(--muted);margin-top:.7rem
 .take p{font-size:1rem}
 footer{margin-top:4.5rem;border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
 footer p{max-width:none;margin-bottom:.4rem}
+
+header{position:absolute;top:0;left:0;right:0;z-index:10;padding:30px 0}
+.nav-row{display:flex;justify-content:space-between;align-items:center}
+.wordmark{display:inline-flex;align-items:center;gap:8px;font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:500;text-decoration:none;color:var(--paper);letter-spacing:.01em}
+.star-mark{width:20px;height:20px;flex-shrink:0;color:var(--paper);opacity:.85}
+nav ul{list-style:none;display:flex;gap:34px;margin:0;padding:0}
+nav a{text-decoration:none;color:var(--paper);font-size:15px;font-weight:500;opacity:.88;transition:opacity .2s ease}
+nav a:hover{opacity:1}
+nav a.current{opacity:1;border-bottom:1px solid var(--orchid-light);padding-bottom:3px}
+@media (max-width:860px){header{padding:24px 0}nav ul{gap:20px}.wrap{padding:0 22px}}
 </style>
 </head>
 <body>
+<header>
+  <div class="wrap nav-row">
+    <a class="wordmark" href="index.html"><svg class="star-mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3"/><polygon points="50.0,6.0 51.5,46.3 81.1,18.9 53.7,48.5 94.0,50.0 53.7,51.5 81.1,81.1 51.5,53.7 50.0,94.0 48.5,53.7 18.9,81.1 46.3,51.5 6.0,50.0 46.3,48.5 18.9,18.9 48.5,46.3" fill="currentColor"/></svg>Cecilia Chang</a>
+    <nav><ul>
+      <li><a class="current" href="index.html#work">Work</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="mailto:cecilc7@uw.edu">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
 
-<header class="hero"><div class="wrap">
+
+<div class="hero"><div class="wrap">
   <h1>Making Movement Breaks Feel Doable</h1>
   <p class="sub">A user-centered design project on helping students and desk workers fit mobility into the day, from research to a tested prototype.</p>
   <div class="meta">
@@ -75,7 +96,7 @@ footer p{max-width:none;margin-bottom:.4rem}
     <div><div class="eyebrow">Deliverable</div><p>Mid-fidelity Figma prototype; hi-fi in progress</p></div>
   </div>
   <p class="note">Team of four · HCDE 518B, University of Washington · Theme: Aging Gracefully</p>
-</div></header>
+</div></div>
 
 <main class="wrap">
 
