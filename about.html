@@ -59,6 +59,9 @@ footer{padding:70px 0 50px;position:relative;overflow:hidden}
  .story p.lead{font-size:1.35rem}
  .footer-row{flex-direction:column}.footer-cols{gap:40px}
 }
+
+.hero-art{position:absolute;left:50%;top:50%;width:min(950px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);opacity:.15;pointer-events:none;z-index:1}
+.hero-art svg{display:block;width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -73,8 +76,7 @@ footer{padding:70px 0 50px;position:relative;overflow:hidden}
 </div></header>
 
 <div class="hero">
-  <div class="hero-motif" style="width:280px;height:280px;left:-70px;bottom:-70px;color:var(--blue);opacity:.45"><svg class="motif" aria-hidden="true"><use href="#c3"/></svg></div>
-  <div class="hero-motif" style="width:190px;height:190px;right:5%;top:100px;color:var(--orchid);opacity:.4"><svg class="motif" aria-hidden="true"><use href="#c2"/></svg></div>
+  <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 984 984" focusable="false"><defs><filter id="goo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter></defs><g filter="url(#goo)" fill="#E0D8D6"><g id="blobs"></g></g></svg></div>
   <div class="wrap">
     <div>
       <h1>A little about me</h1>
@@ -116,5 +118,42 @@ footer{padding:70px 0 50px;position:relative;overflow:hidden}
     <div class="footer-bottom"><span>Seattle, WA</span><span>© 2026 Cecilia Chang</span></div>
   </div>
 </footer>
+<script>
+(function(){
+var g=document.getElementById('blobs');if(!g)return;
+var NS='http://www.w3.org/2000/svg';
+var S=[{b:[490,492,92,40],p:[[452.3,375.0,-6,27,91.0],[527.7,375.0,6,27,91.0],[403.0,415.2,-38,28,69.0],[579.0,415.2,38,28,69.0],[372.0,492.0,-90,25,52.0],[608.0,492.0,90,25,52.0],[401.8,566.3,-142,28,67.0],[580.2,566.3,142,28,67.0],[452.1,607.0,-174,27,89.0],[527.9,607.0,174,27,89.0]],d:[[243,492,27],[740,492,27],[243,492,0],[740,492,0]]},{b:[490,492,66,66],p:[[452.1,358.3,-12,27,90.0],[530.9,358.3,12,27,90.0],[397.0,401.4,-42,28,80.0],[583.0,401.4,42,28,80.0],[382.0,495.0,-90,30,62.0],[603.0,495.0,90,30,62.0],[397.0,581.6,-138,28,80.0],[583.0,581.6,138,28,80.0],[452.1,626.7,-168,27,90.0],[530.7,625.8,168,27,91.0]],d:[[290,285,24],[692,283,24],[290,698,24],[692,698,24]]},{b:[490,495,64,112],p:[[444.9,349.6,-10,27,80.0],[537.8,351.5,10,27,82.0],[395.8,406.9,-80,26,73.0],[584.2,406.9,80,26,73.0],[385.0,495.0,-90,22,74.0],[600.0,495.0,90,22,74.0],[392.9,576.6,-100,26,70.0],[587.1,576.6,100,26,70.0],[444.0,632.3,-170,27,75.0],[538.7,630.4,170,27,77.0]],d:[[290,285,0],[692,283,0],[290,698,0],[692,698,0]]}];
+function mk(t){var e=document.createElementNS(NS,t);g.appendChild(e);return e}
+var body=mk('ellipse'),pet=[],dot=[],i;
+for(i=0;i<10;i++)pet.push(mk('ellipse'));
+for(i=0;i<4;i++)dot.push(mk('circle'));
+function L(a,b,t){return a+(b-a)*t}
+function draw(A,B,t,k){
+ var a=S[A],b=S[B],i,x;
+ body.setAttribute('cx',L(a.b[0],b.b[0],t));body.setAttribute('cy',L(a.b[1],b.b[1],t));
+ body.setAttribute('rx',L(a.b[2],b.b[2],t));body.setAttribute('ry',L(a.b[3],b.b[3],t));
+ for(i=0;i<10;i++){
+  x=[];for(var j=0;j<5;j++)x.push(L(a.p[i][j],b.p[i][j],t));
+  pet[i].setAttribute('transform','translate('+x[0]+' '+x[1]+') rotate('+x[2]+')');
+  pet[i].setAttribute('rx',x[3]);pet[i].setAttribute('ry',x[4]);
+ }
+ for(i=0;i<4;i++){
+  dot[i].setAttribute('cx',L(a.d[i][0],b.d[i][0],t));dot[i].setAttribute('cy',L(a.d[i][1],b.d[i][1],t));
+  dot[i].setAttribute('r',Math.max(0,L(a.d[i][2],b.d[i][2],t)));
+ }
+ g.setAttribute('transform','translate(492 492) scale('+k+') translate(-492 -492)');
+}
+draw(0,0,0,1);
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var HOLD=1.4,MORPH=3.2,SEG=HOLD+MORPH,TOTAL=SEG*3;
+function frame(ms){
+ var s=(ms/1000)%TOTAL,n=Math.floor(s/SEG),l=s-n*SEG,t=0;
+ if(l>HOLD){var u=(l-HOLD)/MORPH;t=0.5-0.5*Math.cos(Math.PI*u);}
+ draw(n,(n+1)%3,t,1+0.012*Math.sin(ms/2400));
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
