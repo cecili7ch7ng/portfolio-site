@@ -11,12 +11,13 @@
 :root{--blue:#6090BA;--sage:#526760;--wine:#5B0818;--navy:#232a35;--paper:#F8F4F4;--ink:#232a35;--muted:#5B6472;--mauve:#B68AA8;--line:rgba(35,42,53,0.12);--hero-sub:#b9bcc4;--hero-line:#3a4150;--panel:#EFE7E8;--orchid-light:#D9B9CB}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.1rem/1.75 Lora,Georgia,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.1rem/1.7 Lora,Georgia,serif}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;margin:0}
 .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
 a{color:var(--navy)}
 a:focus-visible{outline:3px solid var(--mauve);outline-offset:3px}
 p{margin:0 0 1.1rem;max-width:62ch}
+ul{max-width:62ch}
 .eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
 .hero{background:var(--navy);color:#f3f1ee;padding:8rem 0 3.5rem}
@@ -25,40 +26,50 @@ p{margin:0 0 1.1rem;max-width:62ch}
 .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.8rem;border-top:1px solid var(--hero-line);padding-top:2rem}
 .meta .eyebrow{color:#a3a8b4;margin-bottom:.4rem}
 .meta p{font-size:1.02rem;line-height:1.5;margin:0}
-.note{color:#a3a8b4;font-size:.95rem;margin:2rem 0 0;max-width:none}
 
-section{padding:4.5rem 0 1rem}
-.head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:1.1rem;margin-bottom:2.4rem}
+.toc{position:sticky;top:0;z-index:20;background:rgba(248,244,244,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.toc ul{list-style:none;display:flex;gap:28px;margin:0;padding:14px 0;overflow-x:auto;white-space:nowrap;max-width:none}
+.toc a{text-decoration:none;font-size:.95rem;color:var(--muted)}
+.toc a:hover{color:var(--ink)}
+
+section{padding:4.5rem 0 1rem;scroll-margin-top:48px}
+.head{border-bottom:1px solid var(--line);padding-bottom:1.1rem;margin-bottom:2.2rem}
 .head h2{font-size:clamp(1.9rem,4vw,2.6rem)}
-.head .tag{color:var(--muted);font-size:1rem}
-.head .tag::before{content:"\2736\00a0\00a0";color:var(--wine)}
-blockquote{margin:2rem 0;padding:.2rem 0 .2rem 1.5rem;border-left:3px solid var(--mauve);font-style:italic;font-size:1.2rem;line-height:1.65;max-width:64ch}
-blockquote cite{display:block;margin-top:.7rem;font-style:normal;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+blockquote{margin:1.8rem 0;padding:.2rem 0 .2rem 1.5rem;border-left:3px solid var(--mauve);font-style:italic;font-size:1.2rem;line-height:1.6;max-width:64ch}
+blockquote cite{display:block;margin-top:.6rem;font-style:normal;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 h3{font-size:1.3rem;margin:2.4rem 0 .8rem}
 
 .table{overflow-x:auto;margin:1.5rem 0}
-table{border-collapse:collapse;width:100%;min-width:620px;font-size:1rem;line-height:1.55}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:1rem;line-height:1.5}
 th{font:500 .8rem Lora,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:.6rem 1rem .6rem 0;border-bottom:1px solid var(--navy)}
-td{padding:1rem 1rem 1rem 0;vertical-align:top;border-bottom:1px solid var(--line)}
+td{padding:.9rem 1rem .9rem 0;vertical-align:top;border-bottom:1px solid var(--line)}
 
-.trace{display:grid;grid-template-columns:repeat(3,1fr);margin:1.4rem 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:1rem;line-height:1.55}
-.trace>div{padding:1.2rem 1.4rem}
+.trace{display:grid;grid-template-columns:repeat(3,1fr);margin:1.2rem 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:1rem;line-height:1.5}
+.trace>div{padding:1.1rem 1.3rem}
 .trace>div+div{border-left:1px solid var(--line)}
 .trace>div:nth-child(2){background:var(--panel)}
 .trace>div:nth-child(3){background:var(--sage);color:#F8F4F4;border-left-color:var(--sage)}
-.trace .eyebrow{display:block;margin-bottom:.5rem}
+.trace .eyebrow{display:block;margin-bottom:.4rem}
 .trace>div:nth-child(3) .eyebrow{color:#F8F4F4;opacity:.85}
 .trace p{margin:0}
 @media (max-width:760px){.trace{grid-template-columns:1fr}.trace>div+div{border-left:0;border-top:1px solid var(--line)}}
 
-.fig{margin:2rem 0}
+.fig{margin:1.8rem 0}
 .fig img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:#fff}
+.fig.narrow{max-width:380px}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;align-items:start}
-figcaption{font-size:.95rem;line-height:1.55;color:var(--muted);margin-top:.7rem;max-width:62ch}
-.todo{border-left:3px solid #e0b84c;background:#fbf4dc;padding:.9rem 1.2rem;font-size:.95rem;line-height:1.55;margin:1.8rem 0;max-width:62ch}
-.take{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem;margin-top:.5rem}
-.take h3{margin-top:0;font-size:1.15rem}
+figcaption{font-size:.95rem;line-height:1.5;color:var(--muted);margin-top:.6rem;max-width:62ch}
+.take{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;margin-top:.5rem}
+.take h3{margin:0 0 .5rem;font-size:1.15rem}
+.take .eyebrow{margin-bottom:.3rem}
 .take p{font-size:1rem}
+.take ul{margin:0;padding-left:1.1rem;font-size:1rem;line-height:1.6}
+.take li{margin-bottom:.3rem}
+.proto{display:flex;gap:2.5rem;align-items:flex-start;flex-wrap:wrap;margin:1.5rem 0 2.5rem}
+.proto iframe{border:1px solid var(--line);border-radius:18px;width:100%;max-width:400px;height:min(860px,85vh);background:#fff;flex-shrink:0}
+.proto-side{flex:1;min-width:260px;padding-top:.5rem}
+.btn{display:inline-block;margin:.4rem 0 1rem;padding:.7rem 1.3rem;background:var(--navy);color:var(--paper);text-decoration:none;border-radius:4px;font-size:1rem}
+.btn:hover{background:var(--wine)}
 footer{margin-top:4.5rem;border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
 footer p{max-width:none;margin-bottom:.4rem}
 
@@ -66,11 +77,11 @@ header{position:absolute;top:0;left:0;right:0;z-index:10;padding:30px 0}
 .nav-row{display:flex;justify-content:space-between;align-items:center}
 .wordmark{display:inline-flex;align-items:center;gap:8px;font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:500;text-decoration:none;color:var(--paper);letter-spacing:.01em}
 .star-mark{width:20px;height:20px;flex-shrink:0;color:var(--paper);opacity:.85}
-nav ul{list-style:none;display:flex;gap:34px;margin:0;padding:0}
-nav a{text-decoration:none;color:var(--paper);font-size:15px;font-weight:500;opacity:.88;transition:opacity .2s ease}
-nav a:hover{opacity:1}
-nav a.current{opacity:1;border-bottom:1px solid var(--orchid-light);padding-bottom:3px}
-@media (max-width:860px){header{padding:24px 0}nav ul{gap:20px}.wrap{padding:0 22px}}
+header nav ul{list-style:none;display:flex;gap:34px;margin:0;padding:0}
+header nav a{text-decoration:none;color:var(--paper);font-size:15px;font-weight:500;opacity:.88;transition:opacity .2s ease}
+header nav a:hover{opacity:1}
+header nav a.current{opacity:1;border-bottom:1px solid var(--orchid-light);padding-bottom:3px}
+@media (max-width:860px){header{padding:24px 0}header nav ul{gap:20px}.wrap{padding:0 22px}}
 </style>
 </head>
 <body>
@@ -85,119 +96,170 @@ nav a.current{opacity:1;border-bottom:1px solid var(--orchid-light);padding-bott
   </div>
 </header>
 
-
 <div class="hero"><div class="wrap">
   <h1>Making Movement Breaks Feel Doable</h1>
-  <p class="sub">A user-centered design project on helping students and desk workers fit mobility into the day, from research to a tested prototype.</p>
+  <p class="sub">Designing personalized movement breaks for students and desk workers, from research to a tested prototype.</p>
   <div class="meta">
-    <div><div class="eyebrow">Role</div><p>UX Researcher &amp; Strategist: research, synthesis, team facilitation</p></div>
-    <div><div class="eyebrow">Evidence</div><p>8 interviews · 5 observation sessions · usability tests with 5 participants</p></div>
-    <div><div class="eyebrow">Method</div><p>Interviews, contextual inquiry, brainstorming, think-aloud testing</p></div>
-    <div><div class="eyebrow">Deliverable</div><p>Mid-fidelity Figma prototype; hi-fi in progress</p></div>
+    <div><div class="eyebrow">Role</div><p>UX Researcher &amp; Strategist</p></div>
+    <div><div class="eyebrow">Team</div><p>Four designers</p></div>
+    <div><div class="eyebrow">Context</div><p>HCDE 518B, University of Washington</p></div>
+    <div><div class="eyebrow">Deliverable</div><p>High-fidelity Figma prototype</p></div>
   </div>
-  <p class="note">Team of four · HCDE 518B, University of Washington · Theme: Aging Gracefully</p>
 </div></div>
+
+<div class="toc"><div class="wrap"><ul>
+  <li><a href="#overview">Overview</a></li>
+  <li><a href="#understand">Understand</a></li>
+  <li><a href="#research">Research</a></li>
+  <li><a href="#design">Design</a></li>
+  <li><a href="#outcome">Outcome</a></li>
+  <li><a href="#takeaways">Takeaways</a></li>
+</ul></div></div>
 
 <main class="wrap">
 
-<section id="problem">
-  <div class="head"><h2>The problem</h2><span class="tag">01 — Origin</span></div>
-  <p>People know they should move, but long sitting days, uncertainty about what to do, and self-consciousness in shared spaces push movement off until discomfort forces it. Back and neck pain alone cost the US about $134.5 billion in 2016, with roughly 68% going to working-age adults (Dieleman et al., 2020), and workplace wellness programs haven’t closed the gap (Song &amp; Baicker, 2019).</p>
+<section id="overview">
+  <div class="head"><h2>Overview</h2></div>
+  <div class="take">
+    <div><h3>The problem</h3><p>People know they should move. Long sitting days, not knowing what to do, and self-consciousness in shared spaces stop them. Low back and neck pain ranked first in US health spending: $134.5B in 2016 (Dieleman et al., 2020).</p></div>
+    <div><h3>The outcome</h3><p>A hi-fi mobile prototype with a body-map check-in, place-based plans, and guided movements. Tested with five participants, then revised.</p></div>
+  </div>
+</section>
+
+<section id="understand">
+  <div class="head"><h2>Understand</h2></div>
   <blockquote>How might we make personalized movement breaks feel more approachable and sustainable for students and desk workers who spend long periods sitting?<cite>Design question</cite></blockquote>
+  <p><strong>Scope:</strong> students and desk workers. Long sitting, shared spaces, little time.</p>
+  <p><strong>Before fieldwork,</strong> we wrote down our assumptions, so research could challenge them instead of confirm them.</p>
 </section>
 
 <section id="research">
-  <div class="head"><h2>Research</h2><span class="tag">02 — Discovery</span></div>
-  <p>We wrote down our own assumptions before fieldwork, then ran <strong>8 interviews</strong> and <strong>5 observation sessions</strong> across four environments, recruiting people who never built a routine, who tried and stopped, and who kept one. Three findings shaped everything after:</p>
-  <ul>
-    <li>People weren’t sure which exercises to do or whether they were doing them right.</li>
-    <li>People felt self-conscious stretching in shared spaces.</li>
-    <li>Discomfort, not routine, was usually what triggered movement.</li>
-  </ul>
-  <blockquote>“I have a good amount of equipment, but figuring out how to use it is part of the battle… A YouTube video is more general. I might be building a muscle, but I don’t know if it’s the right one.”<cite>Interview participant</cite></blockquote>
-</section>
+  <div class="head"><h2>Research</h2></div>
+  <div class="take">
+    <div><div class="eyebrow">4 environments · 1 hr each</div><h3>Observations</h3><p>2–3 people per site. Scored environmental barriers 0–3 on a checklist.</p></div>
+    <div><div class="eyebrow">n = 8</div><h3>Interviews</h3><p>Habits, barriers, motivation, support. Recruited people who never built a routine, quit, or kept one.</p></div>
+    <div><div class="eyebrow">7 themes</div><h3>Thematic analysis</h3><p>Clustered notes and quotes across both methods to find patterns.</p></div>
+  </div>
+  <figure class="fig"><img src="movement-thematic-analysis.jpg" alt="Affinity map of color-coded sticky notes grouped into seven themed clusters, including long-term motivations, discomfort as an immediate trigger, and barriers to regular exercise" loading="lazy"><figcaption>Affinity map: seven themes from interviews and observations.</figcaption></figure>
 
-<section id="insight">
-  <div class="head"><h2>Insight</h2><span class="tag">03 — Reframe</span></div>
-  <p>Participants understood why mobility matters. Friction, not motivation, was the barrier, so we stopped asking how to get people to exercise and started asking how to make a short break feel feasible and safe.</p>
+  <h3>What we found</h3>
+  <ul>
+    <li>People weren’t sure what to do, or if they were doing it right.</li>
+    <li>People felt self-conscious stretching in shared spaces.</li>
+    <li>Discomfort, not routine, usually triggered movement.</li>
+  </ul>
+  <blockquote>“I have a good amount of equipment, but figuring out how to use it is part of the battle… I might be building a muscle, but I don’t know if it’s the right one.”<cite>Interview participant</cite></blockquote>
+
+  <h3>The reframe</h3>
+  <p>Friction, not motivation, was the barrier. We stopped asking how to get people to exercise and asked how to make a short break feel feasible and safe.</p>
   <div class="table"><table>
     <thead><tr><th>We assumed</th><th>We found</th><th>So we</th></tr></thead>
     <tbody>
       <tr><td>Reminders will get people moving.</td><td>Generic prompts are easy to ignore.</td><td>Made prompts specific and actionable.</td></tr>
-      <tr><td>Social accountability motivates everyone.</td><td>Some valued community; others wanted privacy.</td><td>Made social features optional.</td></tr>
+      <tr><td>Social accountability motivates everyone.</td><td>Some wanted community; others wanted privacy.</td><td>Made social features optional.</td></tr>
       <tr><td>Movement needs dedicated space.</td><td>Crowded places discourage visible stretching.</td><td>Prioritized seated, in-place movements.</td></tr>
     </tbody></table></div>
 </section>
 
-<section id="iteration">
-  <div class="head"><h2>Iteration</h2><span class="tag">04 — Exploration</span></div>
-  <p>We brainstormed in person against our user tasks, voted on starred themes, and sketched three concepts: a body tension map, customization with gamification, and visualization with assurance. Each had a clear strength and a clear risk, so we combined them rather than choosing one: the body map starts personalization, check-ins adapt to the moment, demonstrations build confidence, and social features stay optional.</p>
-  <div class="pair">
-    <figure class="fig" style="margin:0"><img src="movement-brainstorm-wall.jpg" alt="Whiteboard with sticky notes clustered under numbered user tasks, with starred themes written beside each cluster" loading="lazy"><figcaption>Brainstorming wall: ideas per user task, with starred themes carried forward.</figcaption></figure>
-    <figure class="fig" style="margin:0"><img src="movement-sketch-body-map.jpg" alt="Hand-drawn screens: body map with painful areas, a manageable-effort selector with standing or sitting toggle, and suggested sessions" loading="lazy"><figcaption>Early sketch of the body map flow that became the daily check-in.</figcaption></figure>
-  </div>
-  <p><strong>A deliberate cut:</strong> we left out a postpone option for prompts because we worried users would overuse it to avoid moving.</p>
-</section>
-
 <section id="design">
-  <div class="head"><h2>The design</h2><span class="tag">05 — Solution</span></div>
-  <p>Each core feature answers a specific research finding.</p>
-  <div class="trace">
-    <div><span class="eyebrow">Research finding</span><p>Participants avoid stretching in shared environments.</p></div>
-    <div><span class="eyebrow">Design decision</span><p>Prioritize seated, in-place movements.</p></div>
-    <div><span class="eyebrow">Feature</span><p>Environmental customization: choose a place, then set energy, how discreet you need to be, and time.</p></div>
-  </div>
-  <div class="trace">
-    <div><span class="eyebrow">Research finding</span><p>Participants weren’t sure they were doing movements correctly.</p></div>
-    <div><span class="eyebrow">Design decision</span><p>Pair every movement with visual guidance and cues.</p></div>
-    <div><span class="eyebrow">Feature</span><p>Timed, animated demonstrations with position cues and a “where you’ll feel it” highlight.</p></div>
-  </div>
-  <div class="trace">
-    <div><span class="eyebrow">Research finding</span><p>People moved when discomfort appeared, and needs varied.</p></div>
-    <div><span class="eyebrow">Design decision</span><p>Let users start from what they feel, without anatomy jargon.</p></div>
-    <div><span class="eyebrow">Feature</span><p>An interactive body map to mark where it hurts, rate how much, and describe the sensation.</p></div>
-  </div>
-  <figure class="fig"><img src="movement-screens-checkin.png" alt="Mid-fidelity screens from sign-in and goal selection through the body map check-in, pain rating, stretch list and favorites" loading="lazy"><figcaption>Goal setup and daily check-in.</figcaption></figure>
+  <div class="head"><h2>Design</h2></div>
+
+  <h3 style="margin-top:0">Ideate</h3>
+  <p>IDEO brainstorming against our 3 scenarios and 7 user tasks. 30 Circles warm-up, five minutes of solo ideation per task, then cluster, merge, and vote.</p>
   <div class="pair">
-    <figure class="fig" style="margin:0"><img src="movement-screens-places-plan.png" alt="Mid-fidelity screens: choose a place, set energy, discretion and time, and get a three-move plan" loading="lazy"><figcaption>Personalize by place.</figcaption></figure>
-    <figure class="fig" style="margin:0"><img src="movement-screens-guided.png" alt="Mid-fidelity screens of a guided movement with alignment cues, timer, pause and completion" loading="lazy"><figcaption>Guided movement with position cues.</figcaption></figure>
+    <figure class="fig" style="margin:0"><img src="movement-brainstorm-wall.jpg" alt="Whiteboard with sticky notes clustered under numbered user tasks, with starred themes written beside each cluster" loading="lazy"><figcaption>Ideation wall: ideas per task, starred themes carried forward.</figcaption></figure>
+    <figure class="fig" style="margin:0"><img src="movement-sketch-body-map.jpg" alt="Hand-drawn screens: body map with painful areas, a manageable-effort selector with standing or sitting toggle, and suggested sessions" loading="lazy"><figcaption>Early sketch of the body map that became the daily check-in.</figcaption></figure>
+  </div>
+
+  <h3>Three concepts, each aimed at one barrier</h3>
+  <div class="table"><table>
+    <thead><tr><th>Concept</th><th>Barrier</th><th>Strength</th><th>Risk</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Body tension heat map</strong></td><td>Not knowing where to start</td><td>No anatomy knowledge needed.</td><td>May keep targeting one area.</td></tr>
+      <tr><td><strong>Customization + gamification</strong></td><td>Staying motivated</td><td>Friends and similar-ability pairing.</td><td>Lost streaks demotivate; rewards outrank the habit.</td></tr>
+      <tr><td><strong>Visualization + assurance</strong></td><td>Fear of doing it wrong</td><td>Builds confidence on unfamiliar moves.</td><td>May not fit injuries.</td></tr>
+    </tbody></table></div>
+  <p><strong>Decision:</strong> combine them. The body map starts personalization, check-ins adapt to the moment, demos build confidence, and social stays optional.</p>
+  <p><strong>Deliberate cut:</strong> a postpone option for prompts. We expected overuse to become avoidance.</p>
+
+  <h3>Research to feature</h3>
+  <div class="trace">
+    <div><span class="eyebrow">Finding</span><p>People avoid stretching in shared spaces.</p></div>
+    <div><span class="eyebrow">Decision</span><p>Prioritize seated, in-place movements.</p></div>
+    <div><span class="eyebrow">Feature</span><p>Place-based plans: set energy, discretion, and time.</p></div>
+  </div>
+  <div class="trace">
+    <div><span class="eyebrow">Finding</span><p>People weren’t sure they were doing it right.</p></div>
+    <div><span class="eyebrow">Decision</span><p>Pair every movement with visual guidance.</p></div>
+    <div><span class="eyebrow">Feature</span><p>Timed demos with position cues and a “where you’ll feel it” highlight.</p></div>
+  </div>
+  <div class="trace">
+    <div><span class="eyebrow">Finding</span><p>Discomfort triggers movement, and needs vary.</p></div>
+    <div><span class="eyebrow">Decision</span><p>Start from what users feel, with no anatomy jargon.</p></div>
+    <div><span class="eyebrow">Feature</span><p>Interactive body map: mark where, rate how much, describe the sensation.</p></div>
+  </div>
+  <figure class="fig"><img src="movement-screens-checkin.png" alt="Mid-fidelity screens from sign-in and goal selection through the body map check-in, pain rating, stretch list and favorites" loading="lazy"><figcaption>Mid-fi, as tested: goal setup and daily check-in.</figcaption></figure>
+  <div class="pair">
+    <figure class="fig" style="margin:0"><img src="movement-screens-places-plan.png" alt="Mid-fidelity screens: choose a place, set energy, discretion and time, and get a three-move plan" loading="lazy"><figcaption>Mid-fi, as tested: plan by place.</figcaption></figure>
+    <figure class="fig" style="margin:0"><img src="movement-screens-guided.png" alt="Mid-fidelity screens of a guided movement with alignment cues, timer, pause and completion" loading="lazy"><figcaption>Mid-fi, as tested: guided movement.</figcaption></figure>
   </div>
 </section>
 
-<section id="evaluation">
-  <div class="head"><h2>Evaluation</h2><span class="tag">06 — Validation</span></div>
-  <p>We ran moderated, think-aloud tests with five participants on the Figma prototype, rating each issue by severity and estimated scope. Sign-up felt simple, saved exercises organized by body part landed well, and competing with friends was motivating for one participant. Five issues surfaced; two were high severity and high scope, and a third connected back to our research.</p>
+<section id="outcome">
+  <div class="head"><h2>Outcome</h2></div>
+  <p>Moderated think-aloud tests with five participants. Issues rated by severity and scope. Five surfaced; two were high on both.</p>
+  <p><strong>What worked:</strong> simple sign-up, and saved exercises organized by body part.</p>
+  <figure class="fig narrow"><img src="movement-usability-test.jpg" alt="A participant, face covered with a heart emoji, taps through the prototype on a laptop during a usability test" loading="lazy"><figcaption>Usability test on the mid-fi prototype.</figcaption></figure>
+
+  <h3>Test finding to revision</h3>
   <div class="trace">
-    <div><span class="eyebrow">Test finding · High</span><p>Check marks on the body map confused participants, and one selection didn’t match what was tapped.</p></div>
-    <div><span class="eyebrow">Design decision</span><p>Show tension with color and reserve check marks for completed exercises.</p></div>
-    <div><span class="eyebrow">Planned for hi-fi</span><p>Color-coded body map with separate left and right sides, plus labeled pain levels.</p></div>
+    <div><span class="eyebrow">Finding · High</span><p>Check marks on the body map confused people; one selection didn’t match the tap.</p></div>
+    <div><span class="eyebrow">Decision</span><p>Show tension with color. Reserve check marks for completed exercises.</p></div>
+    <div><span class="eyebrow">Revised</span><p>Descriptive pain labels, consistent visuals. Color-coded left/right body map is next.</p></div>
   </div>
   <div class="trace">
-    <div><span class="eyebrow">Test finding · High</span><p>Participants didn’t know what to do after starting a challenge or how to earn points.</p></div>
-    <div><span class="eyebrow">Design decision</span><p>Make the flow and rewards explicit.</p></div>
-    <div><span class="eyebrow">Planned for hi-fi</span><p>Step-by-step instructions, transparent points, and labeled navigation.</p></div>
+    <div><span class="eyebrow">Finding · High</span><p>People didn’t know what to do after starting a challenge, or how to earn points.</p></div>
+    <div><span class="eyebrow">Decision</span><p>Make the flow and rewards explicit.</p></div>
+    <div><span class="eyebrow">Revised</span><p>Points system, labels beside icons, notifications tab, more mobility education.</p></div>
   </div>
   <div class="trace">
-    <div><span class="eyebrow">Test finding · Connects to research</span><p>One participant wanted to follow the video with the camera off in libraries and schools.</p></div>
-    <div><span class="eyebrow">Design decision</span><p>Carry the shared-space finding into the guidance feature itself.</p></div>
-    <div><span class="eyebrow">Planned for hi-fi</span><p>A camera-off option so people can follow along privately.</p></div>
+    <div><span class="eyebrow">Finding · Echoes research</span><p>One participant wanted to follow along with the camera off in libraries and schools.</p></div>
+    <div><span class="eyebrow">Decision</span><p>Carry the shared-space finding into guidance itself.</p></div>
+    <div><span class="eyebrow">Next</span><p>Camera-off option for private follow-along.</p></div>
   </div>
-  <p>Medium-severity issues, finding personalization controls and saved favorites, will also be addressed in the high-fidelity build.</p>
+  <p><strong>Medium severity:</strong> finding personalization controls and saved favorites. Fixed with a profile tab (history, favorites) and reworked location and muscle-group presets.</p>
+
+  <h3>Revised prototype</h3>
+  <div class="proto">
+    <iframe title="Interactive high-fidelity prototype of the Joint Venture movement app" src="https://embed.figma.com/proto/6RTWIznlxTxmUAyXopb9aS/Joint-Venture--HCDE-518B-?node-id=294-7896&amp;starting-point-node-id=294%3A7896&amp;scaling=scale-down&amp;content-scaling=fixed&amp;embed-host=share" allowfullscreen loading="lazy"></iframe>
+    <div class="proto-side">
+      <p>Live and tappable. Log in, check in with the body map, then explore the profile, notifications, and presets.</p>
+      <a class="btn" href="https://www.figma.com/proto/6RTWIznlxTxmUAyXopb9aS/Joint-Venture--HCDE-518B-?node-id=294-7896&amp;viewport=443%2C-438%2C0.43&amp;t=5vo8CTdZYTy4pPOm-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=294%3A7896&amp;show-proto-sidebar=1&amp;page-id=294%3A3782" target="_blank" rel="noopener">Open in Figma</a>
+      <div class="take" style="margin-top:1.2rem">
+        <div><h3>Visual</h3><ul><li>Enhanced homepage</li><li>Labels with icons</li><li>Consistent scales, goals, check-ins</li></ul></div>
+        <div><h3>Engagement</h3><ul><li>Notifications tab</li><li>Points system</li><li>Mobility education</li></ul></div>
+        <div><h3>Customization</h3><ul><li>Progress tracking</li><li>Profile tab</li><li>Reworked presets</li></ul></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="takeaways">
-  <div class="head"><h2>Takeaways</h2><span class="tag">07 — Reflection</span></div>
+  <div class="head"><h2>Takeaways</h2></div>
   <div class="take">
-    <div><h3>Kill your darlings</h3><p>I had ideas I wanted to include, but staying cohesive within our time meant prioritizing the sections that mattered most.</p></div>
-    <div><h3>Leading across schedules</h3><p>I facilitated meetings and workflow for a team with competing schedules and learned how to keep everyone moving together.</p></div>
+    <div><h3>Prioritize</h3><p>Cut ideas that didn’t serve the research. Cohesion beat coverage.</p></div>
+    <div><h3>Facilitate</h3><p>Kept a team of four with competing schedules moving together.</p></div>
+    <div><h3>Direct AI</h3><p>AI sped up mid-fi to hi-fi. Clear prompting made the output useful.</p></div>
+    <div><h3>Test early</h3><p>Watching others use it exposed friction we couldn’t see ourselves.</p></div>
   </div>
-  <p style="margin-top:2rem"><strong>Next:</strong> build the high-fidelity prototype with these changes, retest, and include people with injuries and different mobility needs.</p>
+  <p style="margin-top:2rem"><strong>Next:</strong> retest the revision, add camera-off and the color-coded body map, and include people with injuries and different mobility needs.</p>
 </section>
 
 </main>
 <footer><div class="wrap">
-  <p>Sources: Dieleman et al., 2020 (JAMA); Song &amp; Baicker, 2019 (JAMA).</p>
-  <p>AI use: AI helped organize the research plan, summarize papers, and rephrase one pair of user tasks. Scenarios, sketches, and design concepts were created by the team.</p>
+  <p>Source: Dieleman et al., 2020 (JAMA).</p>
+  <p>AI use: organizing the research plan, summarizing papers, rephrasing one pair of user tasks, and speeding up the mid-fi to hi-fi build. Scenarios, sketches, and concepts were the team’s.</p>
+  <p>Let’s connect: <a href="mailto:cecilc7@uw.edu">cecilc7@uw.edu</a></p>
 </div></footer>
 </body>
 </html>
