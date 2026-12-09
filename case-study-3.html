@@ -56,7 +56,6 @@ td{padding:.9rem 1rem .9rem 0;vertical-align:top;border-bottom:1px solid var(--l
 
 .fig{margin:1.8rem 0}
 .fig img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:#fff}
-.fig.narrow{max-width:380px}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;align-items:start}
 figcaption{font-size:.95rem;line-height:1.5;color:var(--muted);margin-top:.6rem;max-width:62ch}
 .take{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;margin-top:.5rem}
@@ -65,6 +64,7 @@ figcaption{font-size:.95rem;line-height:1.5;color:var(--muted);margin-top:.6rem;
 .take p{font-size:1rem}
 .take ul{margin:0;padding-left:1.1rem;font-size:1rem;line-height:1.6}
 .take li{margin-bottom:.3rem}
+.rating{margin:-.2rem 0 .9rem}
 .proto{display:flex;gap:2.5rem;align-items:flex-start;flex-wrap:wrap;margin:1.5rem 0 2.5rem}
 .proto iframe{border:1px solid var(--line);border-radius:18px;width:100%;max-width:400px;height:min(860px,85vh);background:#fff;flex-shrink:0}
 .proto-side{flex:1;min-width:260px;padding-top:.5rem}
@@ -98,7 +98,7 @@ header nav a.current{opacity:1;border-bottom:1px solid var(--orchid-light);paddi
 
 <div class="hero"><div class="wrap">
   <h1>Making Movement Breaks Feel Doable</h1>
-  <p class="sub">Designing personalized movement breaks for students and desk workers, from research to a tested prototype.</p>
+  <p class="sub">How we designed movement breaks that fit into a busy day, from first interviews to a tested prototype.</p>
   <div class="meta">
     <div><div class="eyebrow">Role</div><p>UX Researcher &amp; Strategist</p></div>
     <div><div class="eyebrow">Team</div><p>Four designers</p></div>
@@ -121,37 +121,37 @@ header nav a.current{opacity:1;border-bottom:1px solid var(--orchid-light);paddi
 <section id="overview">
   <div class="head"><h2>Overview</h2></div>
   <div class="take">
-    <div><h3>The problem</h3><p>People know they should move. Long sitting days, not knowing what to do, and self-consciousness in shared spaces stop them. Low back and neck pain ranked first in US health spending: $134.5B in 2016 (Dieleman et al., 2020).</p></div>
-    <div><h3>The outcome</h3><p>A hi-fi mobile prototype with a body-map check-in, place-based plans, and guided movements. Tested with five participants, then revised.</p></div>
+    <div><h3>The problem</h3><p>Most of us know we should move more. But long sitting days, not knowing what to do, and feeling self-conscious in shared spaces keep it from happening. It adds up: low back and neck pain ranked first in US health spending, at $134.5B in 2016 (Dieleman et al., 2020).</p></div>
+    <div><h3>The outcome</h3><p>A hi-fi mobile prototype with a body-map check-in, plans tailored to where you are, and guided movements. We tested it with five people, then revised it.</p></div>
   </div>
 </section>
 
 <section id="understand">
   <div class="head"><h2>Understand</h2></div>
   <blockquote>How might we make personalized movement breaks feel more approachable and sustainable for students and desk workers who spend long periods sitting?<cite>Design question</cite></blockquote>
-  <p><strong>Scope:</strong> students and desk workers. Long sitting, shared spaces, little time.</p>
-  <p><strong>Before fieldwork,</strong> we wrote down our assumptions, so research could challenge them instead of confirm them.</p>
+  <p><strong>Scope.</strong> We focused on students and desk workers: people who sit for hours, in shared spaces, with little time to spare.</p>
+  <p><strong>Before any fieldwork,</strong> we wrote down what we assumed. That way, research could prove us wrong instead of just confirming what we already believed.</p>
 </section>
 
 <section id="research">
   <div class="head"><h2>Research</h2></div>
   <div class="take">
-    <div><div class="eyebrow">4 environments · 1 hr each</div><h3>Observations</h3><p>2–3 people per site. Scored environmental barriers 0–3 on a checklist.</p></div>
-    <div><div class="eyebrow">n = 8</div><h3>Interviews</h3><p>Habits, barriers, motivation, support. Recruited people who never built a routine, quit, or kept one.</p></div>
-    <div><div class="eyebrow">7 themes</div><h3>Thematic analysis</h3><p>Clustered notes and quotes across both methods to find patterns.</p></div>
+    <div><div class="eyebrow">4 environments · 1 hr each</div><h3>Observations</h3><p>We watched 2–3 people in each space, scoring environmental barriers from 0 to 3 on a checklist.</p></div>
+    <div><div class="eyebrow">n = 8</div><h3>Interviews</h3><p>We asked about habits, barriers, motivation, and support, and talked to people who never built a routine, quit, or kept one.</p></div>
+    <div><div class="eyebrow">7 themes</div><h3>Thematic analysis</h3><p>We clustered notes and quotes from both methods to see what patterns held up.</p></div>
   </div>
-  <figure class="fig"><img src="movement-thematic-analysis.jpg" alt="Affinity map of color-coded sticky notes grouped into seven themed clusters, including long-term motivations, discomfort as an immediate trigger, and barriers to regular exercise" loading="lazy"><figcaption>Affinity map: seven themes from interviews and observations.</figcaption></figure>
+  <figure class="fig"><img src="movement-thematic-analysis.jpg" alt="Affinity map of color-coded sticky notes grouped into seven themed clusters, including long-term motivations, discomfort as an immediate trigger, and barriers to regular exercise" loading="lazy"><figcaption>Affinity map: seven themes across interviews and observations.</figcaption></figure>
 
-  <h3>What we found</h3>
+  <h3>What stood out</h3>
   <ul>
-    <li>People weren’t sure what to do, or if they were doing it right.</li>
-    <li>People felt self-conscious stretching in shared spaces.</li>
-    <li>Discomfort, not routine, usually triggered movement.</li>
+    <li>People weren’t sure what to do, or whether they were doing it right.</li>
+    <li>Stretching in shared spaces felt awkward.</li>
+    <li>Discomfort, not routine, was usually what got people moving.</li>
   </ul>
   <blockquote>“I have a good amount of equipment, but figuring out how to use it is part of the battle… I might be building a muscle, but I don’t know if it’s the right one.”<cite>Interview participant</cite></blockquote>
 
   <h3>The reframe</h3>
-  <p>Friction, not motivation, was the barrier. We stopped asking how to get people to exercise and asked how to make a short break feel feasible and safe.</p>
+  <p>Here’s what changed our thinking: motivation wasn’t the problem, friction was. So instead of asking how to get people to exercise, we asked how to make a short break feel easy and safe.</p>
   <div class="table"><table>
     <thead><tr><th>We assumed</th><th>We found</th><th>So we</th></tr></thead>
     <tbody>
@@ -165,10 +165,10 @@ header nav a.current{opacity:1;border-bottom:1px solid var(--orchid-light);paddi
   <div class="head"><h2>Design</h2></div>
 
   <h3 style="margin-top:0">Ideate</h3>
-  <p>IDEO brainstorming against our 3 scenarios and 7 user tasks. 30 Circles warm-up, five minutes of solo ideation per task, then cluster, merge, and vote.</p>
+  <p>We brainstormed in person using IDEO’s framework, working through our 3 scenarios and 7 user tasks one at a time. After a 30 Circles warm-up, everyone got five minutes of solo ideation per task. Then we clustered, merged, and voted.</p>
   <div class="pair">
-    <figure class="fig" style="margin:0"><img src="movement-brainstorm-wall.jpg" alt="Whiteboard with sticky notes clustered under numbered user tasks, with starred themes written beside each cluster" loading="lazy"><figcaption>Ideation wall: ideas per task, starred themes carried forward.</figcaption></figure>
-    <figure class="fig" style="margin:0"><img src="movement-sketch-body-map.jpg" alt="Hand-drawn screens: body map with painful areas, a manageable-effort selector with standing or sitting toggle, and suggested sessions" loading="lazy"><figcaption>Early sketch of the body map that became the daily check-in.</figcaption></figure>
+    <figure class="fig" style="margin:0"><img src="movement-brainstorm-wall.jpg" alt="Whiteboard with sticky notes clustered under numbered user tasks, with starred themes written beside each cluster" loading="lazy"><figcaption>Ideation wall: ideas per task, with the starred themes we carried forward.</figcaption></figure>
+    <figure class="fig" style="margin:0"><img src="movement-sketch-body-map.jpg" alt="Hand-drawn screens: body map with painful areas, a manageable-effort selector with standing or sitting toggle, and suggested sessions" loading="lazy"><figcaption>Early sketch of the body map that became our daily check-in.</figcaption></figure>
   </div>
 
   <h3>Three concepts, each aimed at one barrier</h3>
@@ -179,14 +179,18 @@ header nav a.current{opacity:1;border-bottom:1px solid var(--orchid-light);paddi
       <tr><td><strong>Customization + gamification</strong></td><td>Staying motivated</td><td>Friends and similar-ability pairing.</td><td>Lost streaks demotivate; rewards outrank the habit.</td></tr>
       <tr><td><strong>Visualization + assurance</strong></td><td>Fear of doing it wrong</td><td>Builds confidence on unfamiliar moves.</td><td>May not fit injuries.</td></tr>
     </tbody></table></div>
-  <p><strong>Decision:</strong> combine them. The body map starts personalization, check-ins adapt to the moment, demos build confidence, and social stays optional.</p>
-  <p><strong>Deliberate cut:</strong> a postpone option for prompts. We expected overuse to become avoidance.</p>
+  <p><strong>Our call:</strong> combine all three. The body map starts personalization, check-ins adapt to the moment, demos build confidence, and social stays optional.</p>
+  <p><strong>One thing we cut:</strong> a postpone button for prompts. We worried it would become a way to avoid moving.</p>
 
-  <h3>Research to feature</h3>
+  <h3>Mapping the flow</h3>
+  <p>To pull the three concepts together, we sketched the full flow on a whiteboard: onboarding, daily check-in, a plan tailored to your setting, guided movement, and shared challenges.</p>
+  <figure class="fig"><img src="movement-lofi-flow.jpg" alt="Whiteboard sketch of the app flow, from onboarding and home with a daily check-in body map, to favorites, location presets, a custom plan, a guided chest opener, and a shared challenge leaderboard" loading="lazy"><figcaption>Lo-fi flow on the whiteboard.</figcaption></figure>
+
+  <h3>From research to feature</h3>
   <div class="trace">
     <div><span class="eyebrow">Finding</span><p>People avoid stretching in shared spaces.</p></div>
-    <div><span class="eyebrow">Decision</span><p>Prioritize seated, in-place movements.</p></div>
-    <div><span class="eyebrow">Feature</span><p>Place-based plans: set energy, discretion, and time.</p></div>
+    <div><span class="eyebrow">Decision</span><p>Lean on seated, in-place movements.</p></div>
+    <div><span class="eyebrow">Feature</span><p>Plans built around your place: set your energy, how discreet you need to be, and your time.</p></div>
   </div>
   <div class="trace">
     <div><span class="eyebrow">Finding</span><p>People weren’t sure they were doing it right.</p></div>
@@ -194,46 +198,51 @@ header nav a.current{opacity:1;border-bottom:1px solid var(--orchid-light);paddi
     <div><span class="eyebrow">Feature</span><p>Timed demos with position cues and a “where you’ll feel it” highlight.</p></div>
   </div>
   <div class="trace">
-    <div><span class="eyebrow">Finding</span><p>Discomfort triggers movement, and needs vary.</p></div>
-    <div><span class="eyebrow">Decision</span><p>Start from what users feel, with no anatomy jargon.</p></div>
-    <div><span class="eyebrow">Feature</span><p>Interactive body map: mark where, rate how much, describe the sensation.</p></div>
+    <div><span class="eyebrow">Finding</span><p>Discomfort is the trigger, and needs vary.</p></div>
+    <div><span class="eyebrow">Decision</span><p>Start from what people feel, with no anatomy jargon.</p></div>
+    <div><span class="eyebrow">Feature</span><p>A body map: mark where it hurts, rate how much, and describe the sensation.</p></div>
   </div>
-  <figure class="fig"><img src="movement-screens-checkin.png" alt="Mid-fidelity screens from sign-in and goal selection through the body map check-in, pain rating, stretch list and favorites" loading="lazy"><figcaption>Mid-fi, as tested: goal setup and daily check-in.</figcaption></figure>
+  <figure class="fig"><img src="movement-screens-checkin.png" alt="Mid-fidelity screens from sign-in and goal selection through the body map check-in, pain rating, stretch list and favorites" loading="lazy"><figcaption>The mid-fi we tested: goal setup and daily check-in.</figcaption></figure>
   <div class="pair">
-    <figure class="fig" style="margin:0"><img src="movement-screens-places-plan.png" alt="Mid-fidelity screens: choose a place, set energy, discretion and time, and get a three-move plan" loading="lazy"><figcaption>Mid-fi, as tested: plan by place.</figcaption></figure>
-    <figure class="fig" style="margin:0"><img src="movement-screens-guided.png" alt="Mid-fidelity screens of a guided movement with alignment cues, timer, pause and completion" loading="lazy"><figcaption>Mid-fi, as tested: guided movement.</figcaption></figure>
+    <figure class="fig" style="margin:0"><img src="movement-screens-places-plan.png" alt="Mid-fidelity screens: choose a place, set energy, discretion and time, and get a three-move plan" loading="lazy"><figcaption>The mid-fi we tested: plan by place.</figcaption></figure>
+    <figure class="fig" style="margin:0"><img src="movement-screens-guided.png" alt="Mid-fidelity screens of a guided movement with alignment cues, timer, pause and completion" loading="lazy"><figcaption>The mid-fi we tested: guided movement.</figcaption></figure>
   </div>
 </section>
 
 <section id="outcome">
   <div class="head"><h2>Outcome</h2></div>
-  <p>Moderated think-aloud tests with five participants. Issues rated by severity and scope. Five surfaced; two were high on both.</p>
-  <p><strong>What worked:</strong> simple sign-up, and saved exercises organized by body part.</p>
-  <figure class="fig narrow"><img src="movement-usability-test.jpg" alt="A participant, face covered with a heart emoji, taps through the prototype on a laptop during a usability test" loading="lazy"><figcaption>Usability test on the mid-fi prototype.</figcaption></figure>
+  <p>We ran moderated think-aloud sessions with five participants on the mid-fi prototype. Every issue got a severity rating (how much it blocked the task) and a scope estimate (how many people it could affect). A few prototype gaps, like a dead home button and inactive sliders, we fixed on the spot. These are the three insights that mattered most.</p>
 
-  <h3>Test finding to revision</h3>
+  <h3>1. Check marks sent mixed signals</h3>
+  <p class="eyebrow rating">4 of 5 participants · High severity · High scope</p>
   <div class="trace">
-    <div><span class="eyebrow">Finding · High</span><p>Check marks on the body map confused people; one selection didn’t match the tap.</p></div>
-    <div><span class="eyebrow">Decision</span><p>Show tension with color. Reserve check marks for completed exercises.</p></div>
-    <div><span class="eyebrow">Revised</span><p>Descriptive pain labels, consistent visuals. Color-coded left/right body map is next.</p></div>
+    <div><span class="eyebrow">What we saw</span><p>People couldn’t tell where to start, and one selection didn’t match the tap. The plus beside Daily Check-In confused others.</p></div>
+    <div><span class="eyebrow">What it meant</span><p>One symbol was doing three jobs: selected, done, and start here. Tension needs color, and check marks should mean completed.</p></div>
+    <div><span class="eyebrow">What changed</span><p>More consistent check-in visuals and descriptive pain labels. Next: color-coded tension, with left and right sides selectable separately.</p></div>
   </div>
-  <div class="trace">
-    <div><span class="eyebrow">Finding · High</span><p>People didn’t know what to do after starting a challenge, or how to earn points.</p></div>
-    <div><span class="eyebrow">Decision</span><p>Make the flow and rewards explicit.</p></div>
-    <div><span class="eyebrow">Revised</span><p>Points system, labels beside icons, notifications tab, more mobility education.</p></div>
-  </div>
-  <div class="trace">
-    <div><span class="eyebrow">Finding · Echoes research</span><p>One participant wanted to follow along with the camera off in libraries and schools.</p></div>
-    <div><span class="eyebrow">Decision</span><p>Carry the shared-space finding into guidance itself.</p></div>
-    <div><span class="eyebrow">Next</span><p>Camera-off option for private follow-along.</p></div>
-  </div>
-  <p><strong>Medium severity:</strong> finding personalization controls and saved favorites. Fixed with a profile tab (history, favorites) and reworked location and muscle-group presets.</p>
 
-  <h3>Revised prototype</h3>
+  <h3>2. Challenges didn’t explain themselves</h3>
+  <p class="eyebrow rating">2 of 5 participants · High severity · High scope</p>
+  <div class="trace">
+    <div><span class="eyebrow">What we saw</span><p>After tapping Start Challenge, people weren’t sure they were done. Nobody knew how points were earned.</p></div>
+    <div><span class="eyebrow">What it meant</span><p>Gamification only motivates when the rules are visible. The flow and the rewards both need to be explicit.</p></div>
+    <div><span class="eyebrow">What changed</span><p>A points system, labels beside icons, and a notifications tab.</p></div>
+  </div>
+
+  <h3>3. Saved things were hard to find</h3>
+  <p class="eyebrow rating">5 of 5 participants · Medium severity · High scope</p>
+  <div class="trace">
+    <div><span class="eyebrow">What we saw</span><p>Favorites, saved locations, and personalization settings lived where nobody looked. People expected saved exercises under Profile.</p></div>
+    <div><span class="eyebrow">What it meant</span><p>People look for things by what they are, not where we filed them. Name them plainly and offer more than one route.</p></div>
+    <div><span class="eyebrow">What changed</span><p>A profile tab with history and favorites, plus reworked presets for locations and muscle groups.</p></div>
+  </div>
+  <p style="margin-top:1.4rem">Smaller asks, like a camera-off option for shared spaces, are queued for the next round.</p>
+
+  <h3>The revised prototype</h3>
   <div class="proto">
     <iframe title="Interactive high-fidelity prototype of the Joint Venture movement app" src="https://embed.figma.com/proto/6RTWIznlxTxmUAyXopb9aS/Joint-Venture--HCDE-518B-?node-id=294-7896&amp;starting-point-node-id=294%3A7896&amp;scaling=scale-down&amp;content-scaling=fixed&amp;embed-host=share" allowfullscreen loading="lazy"></iframe>
     <div class="proto-side">
-      <p>Live and tappable. Log in, check in with the body map, then explore the profile, notifications, and presets.</p>
+      <p>Go ahead and click around. Log in, check in with the body map, then poke through the profile, notifications, and presets.</p>
       <a class="btn" href="https://www.figma.com/proto/6RTWIznlxTxmUAyXopb9aS/Joint-Venture--HCDE-518B-?node-id=294-7896&amp;viewport=443%2C-438%2C0.43&amp;t=5vo8CTdZYTy4pPOm-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=294%3A7896&amp;show-proto-sidebar=1&amp;page-id=294%3A3782" target="_blank" rel="noopener">Open in Figma</a>
       <div class="take" style="margin-top:1.2rem">
         <div><h3>Visual</h3><ul><li>Enhanced homepage</li><li>Labels with icons</li><li>Consistent scales, goals, check-ins</li></ul></div>
@@ -247,18 +256,18 @@ header nav a.current{opacity:1;border-bottom:1px solid var(--orchid-light);paddi
 <section id="takeaways">
   <div class="head"><h2>Takeaways</h2></div>
   <div class="take">
-    <div><h3>Prioritize</h3><p>Cut ideas that didn’t serve the research. Cohesion beat coverage.</p></div>
-    <div><h3>Facilitate</h3><p>Kept a team of four with competing schedules moving together.</p></div>
-    <div><h3>Direct AI</h3><p>AI sped up mid-fi to hi-fi. Clear prompting made the output useful.</p></div>
-    <div><h3>Test early</h3><p>Watching others use it exposed friction we couldn’t see ourselves.</p></div>
+    <div><h3>Prioritize</h3><p>I had more ideas than we had time for. Cutting the ones that didn’t serve the research kept the project cohesive.</p></div>
+    <div><h3>Facilitate</h3><p>Four people, four schedules. A clear workflow is what kept us moving together.</p></div>
+    <div><h3>Direct AI</h3><p>AI sped up our jump from mid-fi to hi-fi, but only because we gave it clear direction.</p></div>
+    <div><h3>Count the notes</h3><p>Tallying issues across sessions changed what we prioritized. Findability hit all five participants.</p></div>
   </div>
-  <p style="margin-top:2rem"><strong>Next:</strong> retest the revision, add camera-off and the color-coded body map, and include people with injuries and different mobility needs.</p>
+  <p style="margin-top:2rem"><strong>Next up:</strong> retest the revision, add a camera-off option and a color-coded body map, and bring in people with injuries and different mobility needs.</p>
 </section>
 
 </main>
 <footer><div class="wrap">
   <p>Source: Dieleman et al., 2020 (JAMA).</p>
-  <p>AI use: organizing the research plan, summarizing papers, rephrasing one pair of user tasks, and speeding up the mid-fi to hi-fi build. Scenarios, sketches, and concepts were the team’s.</p>
+  <p>AI use: AI helped organize the research plan, summarize papers, rephrase one pair of user tasks, and speed up the mid-fi to hi-fi build. Scenarios, sketches, and concepts came from the team.</p>
   <p>Let’s connect: <a href="mailto:cecilc7@uw.edu">cecilc7@uw.edu</a></p>
 </div></footer>
 </body>
